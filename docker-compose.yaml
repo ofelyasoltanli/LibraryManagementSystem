@@ -1,0 +1,24 @@
+
+services:
+  bookmanagement:
+    build: .
+    image: bookmanagement-app:latest
+    container_name: bookmanagement-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/library
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
+    depends_on:
+      - db
+
+  db:
+    image: postgres:13
+    container_name: postgres-db-new
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: library
+    ports:
+      - "5432:5432"
